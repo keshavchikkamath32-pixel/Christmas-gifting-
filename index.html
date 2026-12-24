@@ -185,10 +185,8 @@ const soundButton=document.getElementById('soundToggle');
 soundButton.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundButton.textContent=soundEnabled?'♫ Sound on':'♫ Sound off';soundButton.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled){audio();jingle();}else if(audioContext){audioContext.suspend();}});
 function showScene(index){scenes.forEach((scene,i)=>scene.hidden=i!==index);window.scrollTo({top:0,behavior:'smooth'});}
 let firstSoundStarted=false;
-function santaLaugh(){if(!soundEnabled||!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const laugh=new SpeechSynthesisUtterance('Ha ha ha ha!');laugh.rate=.88;laugh.pitch=1.25;laugh.volume=.9;window.speechSynthesis.speak(laugh);}
-function replaySantaEntrance(){const santa=document.querySelector('.santa-flight'),gift=document.getElementById('openGift');santa.style.animation='none';gift.style.animation='none';void santa.offsetWidth;void gift.offsetWidth;santa.style.animation='';gift.style.animation='';}
-function startFirstSound(){if(soundEnabled&&!firstSoundStarted){firstSoundStarted=true;audio();jingle();setTimeout(santaLaugh,350);}}
-document.getElementById('openGift').addEventListener('click',()=>{startFirstSound();replaySantaEntrance();whoosh();thump();chime();setTimeout(()=>showScene(1),4500);});
+function startFirstSound(){if(soundEnabled&&!firstSoundStarted){firstSoundStarted=true;audio();jingle();}}
+document.getElementById('openGift').addEventListener('click',()=>{startFirstSound();whoosh();thump();chime();showScene(1);});
 document.getElementById('openHandbag').addEventListener('click',()=>{chime();showScene(2);});
 document.getElementById('takePicture').addEventListener('click',()=>{cameraClick();chime();const flash=document.getElementById('flash');showScene(3);flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');});
 document.getElementById('startAgain').addEventListener('click',()=>{showScene(0);const gift=document.getElementById('openGift');gift.style.animation='none';void gift.offsetWidth;gift.style.animation='';const santa=document.querySelector('.santa-flight');santa.style.animation='none';void santa.offsetWidth;santa.style.animation='';if(soundEnabled)jingle();});
