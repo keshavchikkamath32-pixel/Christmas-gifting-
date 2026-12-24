@@ -61,11 +61,9 @@ h1 em{color:var(--gold);font-weight:500}
 .booth{border:1px solid #d8b97955;background:#f5eddd;padding:16px 16px 25px;box-shadow:0 22px 65px #0005;transform:rotate(-.5deg);color:var(--ink)}
 .booth-head{font-family:'Playfair Display',serif;font-size:23px;color:#253b30;margin:3px 0 17px}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.photo-slot{background:#e4dac8;aspect-ratio:3/4;position:relative;overflow:hidden;border:7px solid #fffdf7;box-shadow:0 3px 10px #423b301c;display:grid;place-items:center}
+.photo-slot{background:#fffdf7;position:relative;overflow:hidden;border:7px solid #fffdf7;box-shadow:0 3px 10px #423b301c;display:flex;align-items:center;justify-content:center;min-width:0}
 .photo-slot:nth-child(2){transform:translateY(10px) rotate(1.5deg)}.photo-slot:nth-child(3){transform:rotate(-1.5deg)}
-.photo-slot:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#d5c6ae,#eee5d7)}
-.photo-slot span{position:relative;z-index:1;color:#7f786b;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
-.photo-slot b{display:block;font-size:28px;font-weight:400;margin-bottom:7px;color:#b3a58d}
+.photo-slot img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;object-position:center;background:#fffdf7}
 .booth-foot{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:#8d6f43;margin:22px 0 0}
 .again{margin:26px auto 0;border:1px solid #d8b97988;color:#f3e5c9;background:transparent;padding:12px 19px;border-radius:30px;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .again:hover{background:#d8b97918}
@@ -155,9 +153,9 @@ h1 em{color:var(--gold);font-weight:500}
 <div class="booth">
 <p class="booth-head">The Christmas Photo Booth ✦</p>
 <div class="photos">
-<div class="photo-slot"><span><b>＋</b>Your photo here</span></div>
-<div class="photo-slot"><span><b>＋</b>Your photo here</span></div>
-<div class="photo-slot"><span><b>＋</b>Your photo here</span></div>
+<div class="photo-slot"><img src="WhatsApp%20Image%202026-12-25%20at%2012.06.52%20AM.jpeg" alt="Christmas memory photo 1"></div>
+<div class="photo-slot"><img src="WhatsApp%20Image%202026-12-25%20at%2012.06.53%20AM%20(1).jpeg" alt="Christmas memory photo 2"></div>
+<div class="photo-slot"><img src="WhatsApp%20Image%202026-12-25%20at%2012.06.53%20AM.jpeg" alt="Christmas memory photo 3"></div>
 </div>
 <p class="booth-foot">Little moments. Favourite memories. Always.</p>
 </div>
