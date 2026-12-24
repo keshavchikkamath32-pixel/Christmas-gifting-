@@ -24,7 +24,14 @@ h1 em{color:var(--gold);font-weight:500}
 .sub{color:#d8d8c9b8;font-size:14px;line-height:1.7;margin:18px auto 0;max-width:370px}
 .gift-area{height:340px;display:grid;place-items:center;position:relative;margin:10px auto 0}
 .gift-shadow{position:absolute;width:220px;height:25px;border-radius:50%;background:#0006;filter:blur(14px);bottom:30px}
-.gift{position:relative;width:190px;height:205px;border:0;background:transparent;cursor:pointer;z-index:3;animation:drop 1.15s cubic-bezier(.2,.8,.25,1) both;filter:drop-shadow(0 22px 18px #0005);transform-origin:50% 90%}
+.sound-toggle{position:absolute;z-index:8;right:24px;top:62px;border:1px solid #d8b97977;border-radius:30px;padding:9px 13px;background:#10251fbb;color:#f5e8cd;font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px)}
+.sound-toggle:hover{background:#d8b97922}
+.santa-flight{position:absolute;z-index:5;top:5px;left:-330px;width:300px;height:150px;pointer-events:none;animation:santaFly 4.25s cubic-bezier(.45,0,.55,1) .25s both;filter:drop-shadow(0 9px 9px #0005)}
+.santa-flight svg{width:100%;height:100%;overflow:visible}
+@keyframes santaFly{0%{left:-330px;top:12px;transform:rotate(-5deg) scale(.82);opacity:0}12%{opacity:1}35%{top:0;transform:rotate(2deg) scale(1)}48%{top:12px;transform:rotate(-2deg) scale(1)}100%{left:calc(100% + 330px);top:-28px;transform:rotate(7deg) scale(.86);opacity:0}}
+.gift{position:relative;width:190px;height:205px;border:0;background:transparent;cursor:pointer;z-index:3;animation:drop 1.15s cubic-bezier(.2,.8,.25,1) 1.35s both;filter:drop-shadow(0 22px 18px #0005);transform-origin:50% 90%}
+.gift-hint{opacity:0;animation:hintIn .5s ease 2.6s forwards,pulse 1.8s 3.1s infinite}
+@keyframes hintIn{to{opacity:1}}
 @keyframes drop{0%{transform:translateY(-260px) rotate(-12deg);opacity:0}72%{transform:translateY(12px) rotate(4deg);opacity:1}86%{transform:translateY(-7px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
 .sack{position:absolute;bottom:0;left:12px;width:166px;height:165px;background:linear-gradient(120deg,#a52d2d,#c94b43 48%,#8f2829);border-radius:45% 48% 23% 24%/23% 24% 17% 17%;clip-path:path("M 16 22 Q 82 0 150 22 L 166 150 Q 88 180 0 150 Z")}
 .sack:before{content:"";position:absolute;left:9px;right:9px;top:12px;height:23px;background:#f1e6d1;border-radius:50%;box-shadow:0 7px 0 #d3c3a8}
@@ -76,7 +83,7 @@ h1 em{color:var(--gold);font-weight:500}
 <body>
 <main>
 <section class="scene" id="welcome">
-<div class="snow"></div><div class="topline"><span>A little something for you</span><span>Christmas · 2026</span></div>
+<div class="snow"></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">♫ Sound off</button><div class="santa-flight" aria-hidden="true"><svg viewBox="0 0 340 170"><g stroke-linecap="round" stroke-linejoin="round"><path d="M28 111 Q63 128 98 108 L111 91" fill="none" stroke="#b98542" stroke-width="6"/><path d="M22 112 Q7 91 20 77 Q31 63 43 78" fill="none" stroke="#b98542" stroke-width="5"/><path d="M39 79 Q28 56 43 48 Q57 44 61 63" fill="none" stroke="#b98542" stroke-width="5"/><circle cx="19" cy="75" r="5" fill="#b98542"/><circle cx="43" cy="47" r="5" fill="#b98542"/><path d="M34 112 Q62 89 91 104 L115 119 Q135 130 159 119 L176 108" fill="none" stroke="#9b6338" stroke-width="8"/><path d="M70 109 Q91 135 130 137 L173 130" fill="none" stroke="#d9b06a" stroke-width="4"/><path d="M111 85 Q130 63 153 76 L174 101 L151 120 L119 110Z" fill="#b52f32" stroke="#f2d8bd" stroke-width="3"/><circle cx="145" cy="61" r="24" fill="#f2c6a3"/><path d="M122 57 Q125 25 157 32 Q177 37 169 57 Q148 48 122 57Z" fill="#b52f32"/><path d="M123 49 Q144 34 168 49" fill="none" stroke="#fff3e7" stroke-width="9"/><path d="M125 68 Q144 91 164 69" fill="none" stroke="#fff3e7" stroke-width="12"/><circle cx="138" cy="60" r="2.5" fill="#3b2926"/><circle cx="153" cy="60" r="2.5" fill="#3b2926"/><path d="M144 67 Q149 71 154 67" fill="none" stroke="#8b4e42" stroke-width="2"/><path d="M131 83 L121 105 M158 83 L171 104" stroke="#f2c6a3" stroke-width="7"/><path d="M118 106 L106 112 M170 104 L183 109" stroke="#302a2a" stroke-width="8"/><path d="M110 111 Q148 126 182 109" fill="none" stroke="#f3e5d0" stroke-width="6"/><path d="M174 102 Q192 83 207 94 L215 111 Q198 123 182 113Z" fill="#b52f32" stroke="#f3e5d0" stroke-width="3"/><path d="M206 102 Q225 91 237 105 L244 120 Q228 130 212 118Z" fill="#b52f32" stroke="#f3e5d0" stroke-width="3"/><path d="M211 92 L224 77 L237 94" fill="none" stroke="#e2c18b" stroke-width="4"/><path d="M193 82 Q202 67 212 77" fill="none" stroke="#e2c18b" stroke-width="3"/><path d="M185 121 Q211 143 246 126" fill="none" stroke="#b98542" stroke-width="5"/><path d="M184 125 L178 142 M246 126 L254 140" stroke="#b98542" stroke-width="5"/><path d="M178 142 Q213 155 258 140" fill="none" stroke="#d8b979" stroke-width="4"/><path d="M182 91 Q195 75 210 91" fill="none" stroke="#f8e8c9" stroke-width="3"/><path d="M239 109 L260 94 L278 105 L270 128 L248 128Z" fill="#a52d2d" stroke="#f2d9a6" stroke-width="3"/><path d="M244 105 Q259 95 274 105" fill="none" stroke="#f1e6d1" stroke-width="7"/><path d="M257 106 L257 119" stroke="#e0c18a" stroke-width="3"/><path d="M252 96 L260 88 L268 96" fill="none" stroke="#d8b979" stroke-width="3"/></g></svg></div><div class="topline"><span>A little something for you</span><span>Christmas · 2026</span></div>
 <div class="intro">
 <p class="eyebrow">THE NORTH POLE DELIVERY SERVICE</p>
 <h1>Someone left<br><em>you a present.</em></h1>
@@ -166,11 +173,21 @@ h1 em{color:var(--gold);font-weight:500}
 </main>
 <script>
 const scenes=['welcome','handbagScene','cameraScene','finalScene'].map(id=>document.getElementById(id));
+let audioContext=null,soundEnabled=false;
+function audio(){if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioContext=new AC();}if(audioContext.state==='suspended')audioContext.resume();return audioContext;}
+function tone(freq,start,duration,type='sine',volume=.045,slide=0){const ctx=audio();if(!ctx||!soundEnabled)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime+start);if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),ctx.currentTime+start+duration);gain.gain.setValueAtTime(.0001,ctx.currentTime+start);gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+start+.025);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+start);osc.stop(ctx.currentTime+start+duration+.03);}
+function jingle(){[[659,0],[784,.16],[988,.32],[784,.52],[880,.72],[1047,.92],[1319,1.2]].forEach(n=>tone(n[0],n[1],.28,'sine',.035));}
+function chime(){[784,988,1175].forEach((n,i)=>tone(n,i*.09,.5,'sine',.04));}
+function whoosh(){tone(260,0,.48,'sawtooth',.018,520);}
+function thump(){tone(105,0,.18,'sine',.09,-55);tone(62,.04,.2,'triangle',.035,-20);}
+function cameraClick(){tone(1450,0,.045,'square',.025,-500);tone(520,.06,.16,'triangle',.05,-260);}
+const soundButton=document.getElementById('soundToggle');
+soundButton.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundButton.textContent=soundEnabled?'♫ Sound on':'♫ Sound off';soundButton.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled){audio();jingle();}else if(audioContext){audioContext.suspend();}});
 function showScene(index){scenes.forEach((scene,i)=>scene.hidden=i!==index);window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('openGift').addEventListener('click',()=>showScene(1));
-document.getElementById('openHandbag').addEventListener('click',()=>showScene(2));
-document.getElementById('takePicture').addEventListener('click',()=>{const flash=document.getElementById('flash');showScene(3);flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');});
-document.getElementById('startAgain').addEventListener('click',()=>{showScene(0);const gift=document.getElementById('openGift');gift.style.animation='none';void gift.offsetWidth;gift.style.animation='';});
+document.getElementById('openGift').addEventListener('click',()=>{whoosh();thump();chime();showScene(1);});
+document.getElementById('openHandbag').addEventListener('click',()=>{chime();showScene(2);});
+document.getElementById('takePicture').addEventListener('click',()=>{cameraClick();chime();const flash=document.getElementById('flash');showScene(3);flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');});
+document.getElementById('startAgain').addEventListener('click',()=>{showScene(0);const gift=document.getElementById('openGift');gift.style.animation='none';void gift.offsetWidth;gift.style.animation='';const santa=document.querySelector('.santa-flight');santa.style.animation='none';void santa.offsetWidth;santa.style.animation='';if(soundEnabled)jingle();});
 </script>
 </body>
 </html>
